@@ -1671,3 +1671,21 @@ body {
 @media(max-width:1050px) { .reference-home .cards {gap:18px;} .reference-home .hero-title {font-size:31px;} .reference-home .project-card-content>p:not(.project-card-tech) {min-height:0;} }
 @media(max-width:900px) { .reference-home .container,.reference-home .container.collapsed {grid-template-columns:1fr;} .reference-home .sidebar,.reference-home .sidebar.collapsed {padding:22px 24px;border-right:0;border-bottom:1px solid #dce4ef;} .reference-home .profile,.reference-home .sidebar.collapsed .profile {display:flex;flex-direction:row;align-items:center;gap:20px;} .reference-home .avatar,.reference-home .sidebar.collapsed .avatar {display:block;width:110px;height:110px;} .reference-home .profile-info,.reference-home .sidebar.collapsed .profile-info {width:auto;} .reference-home .profile-info h1,.reference-home .sidebar.collapsed .profile-info h1 {font-size:23px;margin-bottom:10px;} .reference-home .roles,.reference-home .sidebar.collapsed .roles {flex-direction:row;flex-wrap:wrap;} .reference-home .sidebar.collapsed .roles li {font-size:12px;} .reference-home .contact {margin-top:15px;} .reference-home .about,.reference-home .sidebar.collapsed .about {display:block;margin-top:15px;} .reference-home .content {padding:24px 24px 40px;} .reference-home .content:before {display:none;} }
 @media(max-width:670px) { .reference-home .cards {grid-template-columns:1fr;} .reference-home .profile,.reference-home .sidebar.collapsed .profile {flex-direction:column;align-items:flex-start;} .reference-home .avatar {margin-left:0;} .reference-home .tabs {gap:5px;} .reference-home .tab {padding:11px 10px;font-size:13px;gap:4px;} .reference-home .tab-icon {font-size:16px;} .reference-home .hero-title {font-size:clamp(28px,7.5vw,36px);} .reference-home .project-card-content h3 {font-size:21px;} }
+
+/* Technology Stack Icon */
+
+.project-card-tech::before {
+    content: "\003C\003E";
+
+    display: inline-block;
+    margin-right: 10px;
+
+    color: #1254ca;
+
+    font-size: 20px;
+    font-weight: 700;
+    font-family: monospace;
+
+    vertical-align: middle;
+    line-height: 1;
+}
