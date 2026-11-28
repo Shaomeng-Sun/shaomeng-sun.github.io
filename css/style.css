@@ -1374,7 +1374,8 @@ body {
     margin-top: 0;
     padding-top: 4px;
     color: #777 !important;
-    font-size: 12px !important;
+    font-size: 14px !important;
+    font-weight: 700;
     line-height: 1.5 !important;
 }
 
@@ -1629,7 +1630,17 @@ body {
 .reference-home .project-card-category {align-self:flex-start;display:inline-flex;background:#e5efff;color:#1353bc;border-radius:999px;padding:6px 13px;font-size:13px;letter-spacing:0;text-transform:none;font-weight:650;}
 .reference-home .project-card-content h3 {color:#111827;font-size:clamp(17px,1.65vw,24px);line-height:1.28;letter-spacing:-.025em;font-weight:740;}
 .reference-home .project-card-content>p:not(.project-card-tech) {font-size:15px;line-height:1.52;color:#1d2939;min-height:68px;}
-.reference-home .project-card-content .project-card-tech {background:#f1f5fb;border-radius:9px;padding:9px 12px;font-size:12px!important;color:#243245!important;line-height:1.45!important;}
+.reference-home .project-card-content .project-card-tech {
+    background: #f1f5fb;
+    border-radius: 9px;
+    padding: 9px 12px;
+
+    font-size: 14px !important;
+    font-weight: 700;
+    color: #243245 !important;
+
+    line-height: 1.45 !important;
+}
 .reference-home .project-card-media {
     width: 100%;
     height: auto;
