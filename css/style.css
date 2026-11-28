@@ -1675,7 +1675,7 @@ body {
 /* Technology Stack Icon */
 
 .project-card-tech::before {
-    content: "\003C\003E";
+    content: "\003C/\003E";
 
     display: inline-block;
     margin-right: 10px;
