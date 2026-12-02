@@ -29,13 +29,50 @@
     .ec-dashboard-placeholder strong {color:#1f3e63;display:block;font-size:1.1rem;}
     .ec-dashboard-shot {display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border:1px solid #dfe6ef;border-radius:12px;}
     /* Embedded, interactive Looker Studio report (page-specific). */
-    .ec-dashboard-frame {width:100%;height:780px;display:block;border:0;background:#f8fafc;border-radius:12px;}
-    .ec-dashboard-wrap {margin-top:18px;padding:8px;border:1px solid #dfe6ef;border-radius:14px;background:#fff;overflow:hidden;}
+    /* Ecommerce project only: wider page */
+
+    .ec-project-page {
+        max-width: 1280px;
+    }
+    
+    /* Dashboard outer frame */
+    
+    .ec-dashboard-wrap {
+        width: 100%;
+        margin-top: 18px;
+        padding: 8px;
+        border: 1px solid #dfe6ef;
+        border-radius: 14px;
+        background: #ffffff;
+        overflow: hidden;
+    }
+    
+    /* Looker Studio iframe */
+    
+    .ec-dashboard-frame {
+        display: block;
+        width: 100%;
+        height: 900px;
+        border: 0;
+        background: #ffffff;
+        border-radius: 8px;
+    }
     .ec-dashboard-links {display:flex;flex-wrap:wrap;gap:12px;margin-top:14px;}
     .ec-dashboard-links a {display:inline-block;padding:10px 16px;border:1px solid #c7d7ee;border-radius:9px;color:#1d4ed8;text-decoration:none;font-weight:650;}
     .ec-dashboard-links a:hover {background:#eff6ff;}
-    @media(max-width:800px){.ec-dashboard-frame{height:650px;}}
-    @media(max-width:480px){.ec-dashboard-frame{height:540px;}}
+    @media (max-width: 900px) {
+      .ec-dashboard-frame {
+        height: 800px;
+      }
+    }
+
+  /* Mobile */
+
+  @media (max-width: 600px) {
+    .ec-dashboard-frame {
+      height: 650px;
+    }
+  }
     .ec-caption {color:#69788c;font-size:.84rem;line-height:1.6;margin:10px 0 0;}
     .ec-data {width:100%;border-collapse:collapse;font-size:.9rem;}
     .ec-data th,.ec-data td {text-align:left;border-bottom:1px solid #e5eaf0;padding:12px 10px;vertical-align:top;}
@@ -59,7 +96,7 @@
   </style>
 </head>
 <body>
-<main class="project-page">
+<main class="project-page ec-project-page">
   <header class="project-header">
     <a href="../index.html" class="back-link">&larr; Back to Home</a>
     <p class="project-category">Ecommerce &amp; Product Analytics</p>
@@ -97,8 +134,20 @@
         height="1200" 
         src="https://datastudio.google.com:/embed/reporting/8ff3010a-bc0d-4b46-abb3-dc4875cfcdc5/page/p_w3tm30ps9d" frameborder="0" style="border:0" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
     </div>
+
+    
+    <div class="ec-dashboard-wrap">
+      <iframe
+        class="ec-dashboard-frame"
+        src="https://datastudio.google.com:/embed/reporting/8ff3010a-bc0d-4b46-abb3-dc4875cfcdc5/page/p_w3tm30ps9d"
+        title="Ecommerce Growth and Conversion Analysis"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+
     <div class="ec-dashboard-links">
-      <a href="https://datastudio.google.com/reporting/c9d1b44b-62de-4c66-bd98-b5238001cdad" target="_blank" rel="noopener noreferrer">Open Full Dashboard in Looker Studio &#8599;</a>
+      <a href="https://datastudio.google.com:/embed/reporting/8ff3010a-bc0d-4b46-abb3-dc4875cfcdc5/page/p_w3tm30ps9d" target="_blank" rel="noopener noreferrer">Open Full Dashboard in Looker Studio &#8599;</a>
     </div>
     <p class="ec-caption">Use the dashboard tabs to explore Executive Overview, Conversion Funnel, Product &amp; Traffic, and Data Quality. Date-range controls are available within the report.</p>
   </section>
