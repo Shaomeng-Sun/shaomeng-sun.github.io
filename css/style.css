@@ -1529,18 +1529,25 @@ body {
 }
 
 
-/* Ecommerce project preview: scoped to one card; other cards are unchanged. */
-.ecommerce-card-media {background:#edf4fc;padding:14px;}
-.ecommerce-card-preview {width:100%;height:100%;border-radius:9px;padding:15px;background:#fff;border:1px solid #dce7f6;display:flex;flex-direction:column;justify-content:space-between;gap:10px;overflow:hidden;}
-.ecommerce-preview-heading {font-size:10px;font-weight:750;color:#2563eb;letter-spacing:.1em;}
-.ecommerce-preview-metrics {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
-.ecommerce-preview-metrics div {min-width:0;}
-.ecommerce-preview-metrics strong {display:block;color:#223754;font-size:clamp(13px,1.5vw,21px);line-height:1.2;}
-.ecommerce-preview-metrics small {display:block;font-size:9px;color:#677991;white-space:nowrap;}
-.ecommerce-preview-bars {display:flex;flex-direction:column;gap:5px;}
-.ecommerce-preview-bars i {display:block;width:var(--bar);height:7px;background:#4a95bd;border-radius:2px;}
-.ecommerce-preview-bars i:nth-child(even) {background:#8ab8d3;}
-.ecommerce-preview-footnote {font-size:9px;color:#677991;line-height:1.3;}
+
+/* Ecommerce card uses the actual four-page dashboard preview. */
+
+.ecommerce-card-media {
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+}
+
+.ecommerce-preview-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    object-fit: contain;
+    object-position: center;
+    background: #fff;
+}
+
 
 /* ============================================================
    HOMEPAGE REFERENCE DESIGN — scoped to .reference-home
@@ -1650,15 +1657,22 @@ body {
     background: transparent;
     margin: 0;
 }
-.reference-home .ecommerce-card-media {padding:0;background:#f1f5fb;}
-.reference-home .ecommerce-card-preview {border:0;border-radius:6px;background:#fff;padding:13px 15px;}
-.reference-home .ecommerce-preview-heading {background:#2369aa;color:#fff;margin:-13px -15px 8px;padding:9px 15px;font-size:13px;letter-spacing:.02em;}
-.reference-home .ecommerce-preview-metrics {gap:6px;}
-.reference-home .ecommerce-preview-metrics div {border:1px solid #e1e9f4;border-radius:7px;padding:8px 5px;text-align:center;}
-.reference-home .ecommerce-preview-metrics strong {font-size:clamp(15px,1.5vw,22px);color:#172a45;}
-.reference-home .ecommerce-preview-metrics small {font-size:10px;white-space:normal;}
-.reference-home .ecommerce-preview-bars {gap:7px;}
-.reference-home .ecommerce-preview-bars i {height:9px;}
+
+.reference-home .ecommerce-card-media {
+    padding: 0;
+    background: #fff;
+    overflow: hidden;
+}
+
+.reference-home .ecommerce-preview-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    object-fit: contain;
+    object-position: center;
+}
+
 .reference-home .project-card-cta {font-size:17px;padding-top:2px;color:#1254ca;}
 .reference-home .sidebar.collapsed {padding:53px 14px 20px;}
 .reference-home .sidebar.collapsed .profile {display:block;}
