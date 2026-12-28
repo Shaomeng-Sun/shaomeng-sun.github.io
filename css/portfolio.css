@@ -744,7 +744,7 @@ h1,h2,h3,h4,h5{color:var(--pf-ink);line-height:1.25}
 /* Clickable contact links */
 
 .contact-details .contact-info-row dd a {
-    color: var(--pf-teal);
+    color: var(--pf-ink);
 
     text-decoration: none;
 
@@ -752,11 +752,10 @@ h1,h2,h3,h4,h5{color:var(--pf-ink);line-height:1.25}
 }
 
 .contact-details .contact-info-row dd a:hover {
-    color: var(--pf-dark);
+    color: var(--pf-teal);
 
     text-decoration: underline;
 }
-
 
 /* =========================================================
    Contact Availability
