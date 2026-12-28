@@ -1,0 +1,50 @@
+/* Contact view only — uses the existing Deep Teal theme. */
+#contact .contact-routes, #contact .contact-layout {display:grid;gap:20px;align-items:stretch;}
+#contact .contact-routes {grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px;}
+#contact .contact-layout {grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);align-items:start;}
+#contact .contact-route, #contact .contact-details, #contact .contact-message {padding:24px;min-width:0;}
+#contact .contact-route {display:flex;flex-direction:column;align-items:flex-start;gap:12px;}
+#contact .contact-route.is-selected {border-color:var(--primary);}
+#contact h2 {font-size:21px;letter-spacing:-.025em;margin:0 0 8px;}
+#contact .contact-route h2 {margin:0;}
+#contact .mini-card p {font-size:15px;line-height:1.55;}
+#contact .contact-route .btn {margin-top:auto;}
+#contact .contact-route .text-link {font-size:13px;}
+#contact .btn {font-family:inherit;cursor:pointer;}
+#contact .btn:disabled {opacity:.55;cursor:not-allowed;}
+#contact .contact-details dl {margin:18px 0;}
+#contact .contact-details dt {font-size:13px;font-weight:700;color:var(--heading);border-top:1px solid var(--border);padding-top:12px;}
+#contact .contact-details dd {margin:4px 0 12px;font-size:14px;overflow-wrap:anywhere;}
+#contact .contact-details a,#contact .contact-privacy a {color:var(--primary);text-decoration:underline;text-underline-offset:2px;}
+#contact .contact-availability {background:var(--soft);border-radius:8px;padding:12px;color:var(--primary);}
+#contact .contact-message {scroll-margin-top:100px;}
+#contact form {display:grid;gap:15px;margin-top:20px;}
+#contact .contact-fields-two {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+#contact [hidden] {display:none!important;}
+#contact .contact-field {display:grid;gap:6px;min-width:0;}
+#contact label {font-size:13px;font-weight:650;color:var(--heading);}
+#contact input:not([type=hidden]):not([type=checkbox]),#contact select,#contact textarea {font:inherit;font-size:14px;color:var(--heading);width:100%;min-width:0;border:1px solid var(--border);border-radius:8px;padding:11px 12px;background:var(--surface);}
+#contact textarea {resize:vertical;min-height:120px;}
+#contact :is(input,textarea,select,button,a):focus-visible {outline:2px solid var(--primary);outline-offset:3px;}
+#contact .contact-privacy {font-size:12px!important;color:var(--muted);}
+#contact #contact-send {justify-self:start;}
+#contact #contact-status:empty {display:none;}
+#contact #contact-status {font-size:14px;overflow-wrap:anywhere;}
+#contact #contact-status[data-state="error"] {color:#b91c1c;}
+#contact #contact-status[data-state="success"] {color:var(--primary);}
+@media(max-width:850px){#contact .contact-layout {grid-template-columns:1fr;} }
+@media(max-width:600px){#contact .contact-routes,#contact .contact-fields-two {grid-template-columns:1fr;} #contact .contact-route,#contact .contact-details,#contact .contact-message {padding:18px;} #contact .contact-route .btn {width:100%;}}
+
+/* Inquiry Type placeholder */
+
+#contact #inquiry-type:invalid {
+    color: var(--muted);
+}
+
+#contact #inquiry-type:valid {
+    color: var(--heading);
+}
+
+#contact #inquiry-type option {
+    color: var(--heading);
+}
