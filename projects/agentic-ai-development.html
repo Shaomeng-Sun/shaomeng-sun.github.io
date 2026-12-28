@@ -1,6 +1,276 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Human-supervised agentic AI workflow development, task orchestration, quality assurance and governance for analytical and business processes.">
+    <title>Human–Agentic AI Workflow Development | Shaomeng Sun</title>
+    <link href="../css/home.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/case-study.css" rel="stylesheet">
+    <style>
+        /* Page-specific design, scoped to this case study only. */
+        .agentic-case .ai-takeaway,
+        .agentic-case .ai-panel {
+            background: #fff;
+            border: 1px solid #dfe8eb;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, .04);
+        }
+        .agentic-case .ai-takeaway {
+            padding: clamp(18px, 3vw, 30px);
+            border-left: 4px solid #0f766e;
+        }
+        .agentic-case .ai-grid {
+            display: grid;
+            gap: 14px;
+            margin: 18px 0;
+            align-items: stretch;
+        }
+        .agentic-case .ai-grid-two {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .agentic-case .ai-grid-three {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .agentic-case .ai-panel {
+            display: flex;
+            flex-direction: column;
+            padding: 18px;
+            min-width: 0;
+        }
+        .agentic-case .ai-panel h3,
+        .agentic-case .ai-subheading {
+            font-size: 17px;
+            line-height: 1.4;
+            margin: 0 0 9px;
+        }
+        .agentic-case .ai-subheading {
+            margin-top: 24px;
+        }
+        .agentic-case .ai-panel p,
+        .agentic-case .ai-panel li {
+            font-size: 14px;
+        }
+        .agentic-case .ai-panel ul {
+            margin-top: 2px;
+            margin-bottom: 12px;
+        }
+        .agentic-case .ai-panel .project-tags {
+            margin-top: auto;
+        }
+        .agentic-case .ai-objective {
+            border-top: 3px solid #71bdb3;
+        }
+        .agentic-case .ai-note,
+        .agentic-case figcaption {
+            font-size: 13px;
+            color: #52666b;
+            line-height: 1.6;
+            margin: 12px 0;
+        }
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Human–Agentic AI Development | Shaomeng Sun</title><link href="../css/home.css" rel="stylesheet"/><link href="../css/style.css" rel="stylesheet"/><link href="../css/case-study.css" rel="stylesheet"/></head><body class="case-study"><a class="skip-link" href="#main">Skip to project content</a><header class="site-header">
+        /* Self-contained responsive architecture diagram. */
+        .agentic-case .ai-architecture {
+            margin: 20px 0 28px;
+            padding: clamp(16px, 3vw, 28px);
+            border: 1px solid #dfe8eb;
+            border-radius: 14px;
+            background: #fff;
+        }
+        .agentic-case .ai-flow-node {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+            padding: 13px 15px;
+            border: 1px solid #cce5e0;
+            border-radius: 9px;
+            background: #f5faf9;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+        .agentic-case .ai-flow-node strong {
+            color: #0f172a;
+            font-size: 15px;
+            line-height: 1.4;
+        }
+        .agentic-case .ai-flow-node span {
+            color: #52666b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .agentic-case .ai-flow-human {
+            background: #06484c;
+            border-color: #06484c;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .agentic-case .ai-flow-human strong { color: #fff; }
+        .agentic-case .ai-flow-human span { color: #d3efec; }
+        .agentic-case .ai-flow-controller {
+            background: #e6f5f2;
+            max-width: 620px;
+            margin: 0 auto;
+        }
+        .agentic-case .ai-flow-controller strong,
+        .agentic-case .ai-flow-approved strong {
+            color: #0f766e;
+        }
+        .agentic-case .ai-flow-arrow {
+            text-align: center;
+            color: #0f766e;
+            font-size: 22px;
+            font-weight: 650;
+            line-height: 1.5;
+        }
+        .agentic-case .ai-flow-pipeline {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+            gap: 7px;
+            max-width: 830px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+        .agentic-case .ai-horizontal-arrow {
+            align-self: center;
+        }
+        .agentic-case .ai-flow-stage {
+            background: #fff;
+            border-color: #9fcfc7;
+        }
+        .agentic-case .ai-flow-branches {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            max-width: 620px;
+            margin: 0 auto 20px;
+        }
+        .agentic-case .ai-flow-branch {
+            display: flex;
+            flex-direction: column;
+        }
+        .agentic-case .ai-flow-branch .ai-flow-node {
+            flex: 1;
+        }
+        .agentic-case .ai-flow-approved {
+            background: #e6f5f2;
+        }
+        .agentic-case .ai-flow-revision {
+            background: #fcfaf4;
+            border-color: #e6d9bb;
+        }
+        .agentic-case .ai-flow-revision strong,
+        .agentic-case .ai-flow-return {
+            color: #936c22;
+        }
+        .agentic-case .ai-flow-documentation {
+            max-width: 830px;
+            margin: 0 auto;
+            border-style: dashed;
+        }
+        .agentic-case figcaption {
+            text-align: center;
+            margin: 13px 0 0;
+        }
+
+        /* Workflow steps. */
+        .agentic-case .ai-steps {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+        }
+        .agentic-case .ai-steps li {
+            display: grid;
+            grid-template-columns: 32px minmax(0, 1fr);
+            align-items: start;
+            gap: 14px;
+            background: #fff;
+            border: 1px solid #dfe8eb;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 0;
+        }
+        .agentic-case .ai-steps h3 {
+            font-size: 15px;
+            margin: 0 0 4px;
+        }
+        .agentic-case .ai-steps p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* Contact call to action. */
+        .agentic-case .ai-contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            border: 1px solid #cce5e0;
+            background: #e6f5f2;
+            border-radius: 12px;
+            padding: clamp(18px, 3vw, 28px);
+            margin-bottom: 26px;
+        }
+        .agentic-case .ai-contact > div {
+            flex: 1 1 380px;
+            min-width: 0;
+        }
+        .agentic-case .ai-contact h2 {
+            font-size: 21px;
+            line-height: 1.35;
+            margin: 0 0 8px;
+        }
+        .agentic-case .ai-contact p { margin: 0; }
+        .agentic-case .ai-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 16px;
+            border-radius: 8px;
+            background: #0f766e;
+            color: #fff;
+            font-weight: 650;
+            text-decoration: none;
+            text-align: center;
+            min-height: 44px;
+        }
+        .agentic-case .ai-cta:hover { background: #115e59; }
+
+        @media (max-width: 700px) {
+            .agentic-case .ai-grid-three {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .agentic-case .ai-panel { padding: 15px; }
+            .agentic-case .ai-flow-pipeline {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0;
+            }
+            .agentic-case .ai-horizontal-arrow {
+                transform: rotate(90deg);
+                justify-self: center;
+            }
+            .agentic-case .ai-cta { width: 100%; }
+        }
+        @media (max-width: 540px) {
+            .agentic-case .ai-grid-two,
+            .agentic-case .ai-grid-three,
+            .agentic-case .ai-flow-branches {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .agentic-case .ai-flow-branches { gap: 4px; }
+            .agentic-case .ai-flow-node { padding: 12px; }
+        }
+    </style>
+</head>
+<body class="case-study">
+<a class="skip-link" href="#main">Skip to project content</a><header class="site-header">
 <div class="nav-inner">
 <a class="brand" href="../index.html#home"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 20v-6h4v6zM10 20V9h4v11zM17 20V3h4v17z" fill="currentColor" stroke="none"></path></svg><span>Shaomeng Sun</span></a>
 <nav aria-label="Main navigation" class="site-nav">
@@ -11,7 +281,465 @@
 <a href="../index.html#contact">Contact</a>
 </nav>
 </div>
-</header><main class="project-page" id="main"><header class="project-header"><a class="back-link" href="../index.html#projects">← All projects</a><p class="project-category">Agentic AI &amp; Automation</p><h1>Human–Agentic AI Development</h1><p class="case-status">Project overview</p><p class="project-summary">Designing human-supervised research workflows that balance AI autonomy with analytical reliability.</p><div class="project-tags"><span>OpenAI Codex</span><span>AI Agents</span><span>Python</span><span>Automation</span></div></header><section class="project-section"><h2>Problem &amp; objective</h2><p>AI-assisted research can accelerate analytical tasks, but inconsistent decisions and unsupported statistical claims can undermine reliability. The objective was to structure the workflow so human review and evidence checks remain central.</p></section><section class="project-section"><h2>Workflow design</h2><img alt="Conceptual workflow diagram" src="../images/agentic-workflow.svg" style="width:100%;max-width:640px;height:auto"/><p>The workflow separates planning, analytical execution and review, with human approval checkpoints before progressing. It supports documented decisions, reproducible code and structured reporting.</p></section><section class="project-section"><h2>Deliverable &amp; value</h2><p>A structured human-supervised workflow applied to statistical research, including an electricity-price analysis. Review checkpoints help identify unsupported claims and document limitations before conclusions are reported.</p></section><section class="project-section"><h2>Limitations</h2><p>This overview does not establish a measured productivity gain or guarantee statistical validity. Detailed implementation evidence and evaluation can be added to the full case study.</p></section></main><footer class="site-footer">
+</header>
+<main class="project-page agentic-case" id="main">
+    <!-- Project overview -->
+    <header class="project-header">
+        <a class="back-link" href="../index.html#projects">← All projects</a>
+
+        <p class="project-category">Agentic AI &amp; Intelligent Automation</p>
+        <h1>Human–Agentic AI Workflow Development</h1>
+        <p class="case-status">Workflow Development</p>
+
+        <p class="project-summary">
+            Designing human-supervised agentic AI workflows that integrate task
+            execution, validation, feedback and approval to support complex
+            analytical and business processes.
+        </p>
+
+        <div class="project-tags">
+            <span>OpenAI Codex</span>
+            <span>Python</span>
+            <span>Obsidian</span>
+            <span>Claudian</span>
+            <span>AI Agents</span>
+            <span>Automation</span>
+        </div>
+
+        <div class="case-brief">
+            <div>
+                <strong>Business question</strong>
+                <p>How can organizations leverage AI automation while maintaining reliability, transparency and human control?</p>
+            </div>
+            <div>
+                <strong>Project focus</strong>
+                <p>Develop a structured approach to delegating work to AI agents, reviewing their outputs and retaining accountable human decision-making.</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="case-nav" aria-label="Case study sections">
+        <a href="#ai-summary">Summary</a>
+        <a href="#ai-challenge">Challenge</a>
+        <a href="#ai-objectives">Objectives</a>
+        <a href="#ai-architecture">Architecture</a>
+        <a href="#ai-development">Development</a>
+        <a href="#ai-quality">Quality &amp; Governance</a>
+        <a href="#ai-applications">Applications</a>
+        <a href="#ai-limitations">Limitations</a>
+    </nav>
+
+    <!-- 1. Executive summary -->
+    <section class="project-section" id="ai-summary" aria-labelledby="ai-summary-title">
+        <div class="ai-takeaway">
+            <h2 id="ai-summary-title">Executive Summary</h2>
+
+            <p>
+                I design human-supervised AI workflows that divide complex work into
+                manageable stages, delegate appropriate tasks to agents and retain
+                human control over decisions that affect analytical or operational reliability.
+            </p>
+
+            <p>
+                The project focuses on structured instructions, context management,
+                repeatable execution, separate review and explicit approval checkpoints.
+                Its purpose is to make AI-assisted work easier to review, revise and reproduce,
+                rather than treating agent outputs as automatically trustworthy.
+            </p>
+
+            <div class="case-action">
+                <strong>Proposed value</strong>
+                <p>Support more systematic AI-assisted execution while making assumptions, evidence, limitations and decision ownership transparent.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Business challenge -->
+    <section class="project-section" id="ai-challenge" aria-labelledby="ai-challenge-title">
+        <h2 id="ai-challenge-title">Business Challenge</h2>
+
+        <p>
+            AI agents can help teams conduct analysis, generate code, process information
+            and automate repetitive work. However, greater autonomy does not necessarily
+            lead to better decisions. Without clear task boundaries and review mechanisms,
+            outputs can become inconsistent, unsupported or difficult to reproduce.
+        </p>
+
+        <div class="ai-grid ai-grid-three">
+            <article class="ai-panel">
+                <h3>Inconsistent execution</h3>
+                <p>Unclear instructions and changing context can lead to different outputs for similar tasks.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Unreliable conclusions</h3>
+                <p>Incorrect assumptions, unverified evidence and plausible but erroneous outputs can influence decisions.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Limited accountability</h3>
+                <p>Without clear approval decisions and documentation, it becomes difficult to trace who approved what and why.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 3. Design objectives -->
+    <section class="project-section" id="ai-objectives" aria-labelledby="ai-objectives-title">
+        <h2 id="ai-objectives-title">Design Objectives</h2>
+
+        <div class="ai-grid ai-grid-two">
+            <article class="ai-panel ai-objective">
+                <h3>Efficiency</h3>
+                <p>Delegate repeatable tasks while reserving human attention for judgment, oversight and decisions.</p>
+            </article>
+            <article class="ai-panel ai-objective">
+                <h3>Reliability</h3>
+                <p>Build validation and review into the workflow rather than treating quality assurance as a final optional step.</p>
+            </article>
+            <article class="ai-panel ai-objective">
+                <h3>Traceability</h3>
+                <p>Document inputs, instructions, assumptions, outputs, review findings and approval decisions.</p>
+            </article>
+            <article class="ai-panel ai-objective">
+                <h3>Adaptability</h3>
+                <p>Structure stages and checkpoints so the approach can be adapted to different tasks and business requirements.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 4. Conceptual architecture -->
+    <section class="project-section" id="ai-architecture" aria-labelledby="ai-architecture-title">
+        <h2 id="ai-architecture-title">System Architecture</h2>
+
+        <p>
+            The design combines a human supervisor, an orchestrated sequence of AI tasks,
+            review checkpoints and a feedback loop. Human approval governs progression
+            when a decision requires judgment or when output quality is uncertain.
+        </p>
+
+        <figure class="ai-architecture">
+            <div class="ai-flow-node ai-flow-human">
+                <strong>Human Supervisor</strong>
+                <span>Requirements · Decisions · Approvals</span>
+            </div>
+
+            <div class="ai-flow-arrow" aria-hidden="true">↕</div>
+
+            <div class="ai-flow-node ai-flow-controller">
+                <strong>Workflow Orchestration</strong>
+                <span>Task definition · Instructions · Execution control</span>
+            </div>
+
+            <div class="ai-flow-arrow" aria-hidden="true">↓</div>
+
+            <div class="ai-flow-pipeline">
+                <div class="ai-flow-node ai-flow-stage">
+                    <strong>Planning</strong>
+                    <span>Define tasks and methods</span>
+                </div>
+                <span class="ai-flow-arrow ai-horizontal-arrow" aria-hidden="true">→</span>
+                <div class="ai-flow-node ai-flow-stage">
+                    <strong>Execution</strong>
+                    <span>Perform approved tasks</span>
+                </div>
+                <span class="ai-flow-arrow ai-horizontal-arrow" aria-hidden="true">→</span>
+                <div class="ai-flow-node ai-flow-stage">
+                    <strong>Review</strong>
+                    <span>Validate and identify issues</span>
+                </div>
+            </div>
+
+            <div class="ai-flow-arrow" aria-hidden="true">↓</div>
+
+            <div class="ai-flow-node ai-flow-controller">
+                <strong>Human Review &amp; Approval</strong>
+                <span>Assess evidence, quality and compliance with requirements</span>
+            </div>
+
+            <div class="ai-flow-branches">
+                <div class="ai-flow-branch">
+                    <div class="ai-flow-arrow" aria-hidden="true">↓</div>
+                    <div class="ai-flow-node ai-flow-approved">
+                        <strong>Approved</strong>
+                        <span>Advance to the next stage or deliver output</span>
+                    </div>
+                </div>
+
+                <div class="ai-flow-branch">
+                    <div class="ai-flow-arrow ai-flow-return" aria-hidden="true">↶</div>
+                    <div class="ai-flow-node ai-flow-revision">
+                        <strong>Revision Required</strong>
+                        <span>Return to the relevant planning, execution or review stage</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-flow-node ai-flow-documentation">
+                <strong>Documentation &amp; Traceability</strong>
+                <span>Requirements · Code · Outputs · Validation · Decision logs</span>
+            </div>
+
+            <figcaption>
+                Conceptual architecture. The roles represent logical workflow responsibilities,
+                not necessarily separate deployed agents or software services.
+            </figcaption>
+        </figure>
+
+        <h3 class="ai-subheading">Human and AI responsibilities</h3>
+
+        <div class="ai-grid ai-grid-two">
+            <article class="ai-panel">
+                <h3>My contribution — workflow and decision ownership</h3>
+                <ul>
+                    <li>Define requirements, constraints and acceptance criteria.</li>
+                    <li>Design workflow stages, instructions and approval checkpoints.</li>
+                    <li>Review methodological decisions and critical assumptions.</li>
+                    <li>Evaluate outputs, request revisions and authorize progression.</li>
+                    <li>Retain responsibility for the final interpretation and decision.</li>
+                </ul>
+            </article>
+
+            <article class="ai-panel">
+                <h3>Delegated AI responsibilities</h3>
+                <ul>
+                    <li>Break approved work into manageable tasks.</li>
+                    <li>Generate or revise code, analysis and documentation.</li>
+                    <li>Execute tasks within the defined scope.</li>
+                    <li>Identify inconsistencies and potential quality issues during review.</li>
+                    <li>Present outputs, limitations and unresolved questions for human assessment.</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- 5. Workflow development -->
+    <section class="project-section" id="ai-development" aria-labelledby="ai-development-title">
+        <h2 id="ai-development-title">Workflow Development</h2>
+
+        <p>
+            My development approach combines stage-based instructions with human
+            decision points. Each stage has a defined objective, relevant inputs,
+            expected outputs and criteria for review before subsequent work begins.
+        </p>
+
+        <ol class="ai-steps">
+            <li>
+                <span class="step-number">1</span>
+                <div>
+                    <h3>Understand &amp; scope</h3>
+                    <p>Clarify the objective, context, constraints and deliverables; determine which responsibilities should remain with the human supervisor.</p>
+                </div>
+            </li>
+            <li>
+                <span class="step-number">2</span>
+                <div>
+                    <h3>Plan &amp; approve</h3>
+                    <p>Decompose the task into stages, specify inputs, methods and acceptance criteria, and approve material decisions before execution.</p>
+                </div>
+            </li>
+            <li>
+                <span class="step-number">3</span>
+                <div>
+                    <h3>Execute &amp; document</h3>
+                    <p>Use AI agents to perform approved tasks, preserve outputs and record assumptions, code or methodological choices.</p>
+                </div>
+            </li>
+            <li>
+                <span class="step-number">4</span>
+                <div>
+                    <h3>Review &amp; revise</h3>
+                    <p>Perform a separate review against the agreed requirements. Flag unsupported claims, unresolved errors and departures from the scope; revise as needed.</p>
+                </div>
+            </li>
+            <li>
+                <span class="step-number">5</span>
+                <div>
+                    <h3>Approve &amp; deliver</h3>
+                    <p>Assess the reviewed output, document remaining limitations and authorize progression or delivery.</p>
+                </div>
+            </li>
+        </ol>
+
+        <h3 class="ai-subheading">Technical environment and development capabilities</h3>
+
+        <div class="ai-grid ai-grid-two">
+            <article class="ai-panel">
+                <h3>Workflow orchestration</h3>
+                <ul>
+                    <li>Task decomposition and stage-based execution</li>
+                    <li>Agent instructions and context management</li>
+                    <li>Feedback and revision cycles</li>
+                </ul>
+                <div class="project-tags"><span>Agentic AI</span><span>Automation</span></div>
+            </article>
+
+            <article class="ai-panel">
+                <h3>Technical implementation</h3>
+                <ul>
+                    <li>AI-assisted code development</li>
+                    <li>Structured agent instructions</li>
+                    <li>Reproducible analytical workflows</li>
+                </ul>
+                <div class="project-tags"><span>Python</span><span>OpenAI Codex</span></div>
+            </article>
+
+            <article class="ai-panel">
+                <h3>Quality &amp; governance</h3>
+                <ul>
+                    <li>Human approval checkpoints</li>
+                    <li>Separate review sessions</li>
+                    <li>Evidence and uncertainty assessment</li>
+                </ul>
+                <div class="project-tags"><span>Quality Assurance</span><span>Human Oversight</span></div>
+            </article>
+
+            <article class="ai-panel">
+                <h3>Knowledge management</h3>
+                <ul>
+                    <li>Structured research documentation</li>
+                    <li>Decision and revision tracking</li>
+                    <li>Organized context and output records</li>
+                </ul>
+                <div class="project-tags"><span>Obsidian</span><span>Claudian</span></div>
+            </article>
+        </div>
+
+        <p class="ai-note">
+            <strong>Development environment:</strong> OpenAI Codex, Claudian and Obsidian,
+            with Python for analytical and programmatic tasks. The design combines a
+            technical execution environment with structured documentation and human oversight.
+        </p>
+    </section>
+
+    <!-- 6. Quality and governance -->
+    <section class="project-section" id="ai-quality" aria-labelledby="ai-quality-title">
+        <h2 id="ai-quality-title">Quality &amp; Governance</h2>
+
+        <p>
+            The quality-control framework is designed around the principle that
+            an AI-generated output should be assessed against explicit requirements and
+            available evidence before it is accepted or used for decisions.
+        </p>
+
+        <div class="ai-grid ai-grid-two">
+            <article class="ai-panel">
+                <h3>Requirements &amp; acceptance checks</h3>
+                <p>Verify that the output addresses the original question, respects constraints and meets the expected deliverable criteria.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Evidence &amp; method validation</h3>
+                <p>Check data assumptions, analytical logic and conclusions; distinguish supported findings from hypotheses and uncertainty.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Review &amp; exception handling</h3>
+                <p>Flag inconsistencies, pause when information is insufficient and return failed outputs for targeted revision instead of automatically advancing.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Approval &amp; decision records</h3>
+                <p>Keep material decisions, review findings and revisions visible so that approval remains attributable and the workflow can be revisited.</p>
+            </article>
+        </div>
+
+        <div class="case-action">
+            <strong>Responsible automation</strong>
+            <p>
+                A separate AI review session is useful for detecting inconsistencies,
+                but it does not replace independent expert validation or human accountability.
+                The workflow must allow the supervisor to stop, revise or reject an output.
+            </p>
+        </div>
+    </section>
+
+    <!-- 7. Business applications -->
+    <section class="project-section" id="ai-applications" aria-labelledby="ai-applications-title">
+        <h2 id="ai-applications-title">Potential Business Applications</h2>
+
+        <p>
+            The architecture can be adapted to different analytical and operational
+            requirements. The following are potential applications, not claims of completed
+            client engagements or measured commercial outcomes.
+        </p>
+
+        <div class="ai-grid ai-grid-three">
+            <article class="ai-panel">
+                <h3>Data analytics</h3>
+                <p>Support repeatable preparation, exploratory analysis and reporting tasks with review checkpoints.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Research &amp; strategy</h3>
+                <p>Structure research, organize evidence and compare alternatives before making recommendations.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Business process automation</h3>
+                <p>Coordinate multistage tasks that require handoffs, feedback or human approval.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Software &amp; tool development</h3>
+                <p>Support implementation, testing, revision and technical documentation.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Quality assurance</h3>
+                <p>Define systematic review and validation checkpoints for analytical or generated outputs.</p>
+            </article>
+            <article class="ai-panel">
+                <h3>Knowledge management</h3>
+                <p>Organize inputs, instructions, decisions, documentation and reusable workflow knowledge.</p>
+            </article>
+        </div>
+
+        <h3 class="ai-subheading">Potential consulting deliverables</h3>
+
+        <ul class="ai-deliverables">
+            <li>AI workflow requirements, task maps and role definitions</li>
+            <li>Agent instructions, stage specifications and approval criteria</li>
+            <li>Python-based analytical or automation prototypes</li>
+            <li>Validation procedures, documentation and handover materials</li>
+        </ul>
+    </section>
+
+    <!-- 8. Limitations and future development -->
+    <section class="project-section" id="ai-limitations" aria-labelledby="ai-limitations-title">
+        <h2 id="ai-limitations-title">Limitations &amp; Future Development</h2>
+
+        <ul>
+            <li><strong>Conceptual architecture and development scope:</strong> this project describes a human-supervised workflow design and development approach, not a fully deployed production platform.</li>
+            <li><strong>No quantified productivity claim:</strong> time savings, cost reductions and return on investment require dedicated benchmarking.</li>
+            <li><strong>Model reliability:</strong> AI agents can still generate incorrect outputs or overlook errors, even when separate reviews are used.</li>
+            <li><strong>Production requirements:</strong> deployment would require task-specific testing, permission management, secure data handling, monitoring and operational safeguards.</li>
+        </ul>
+
+        <h3 class="ai-subheading">Next development priorities</h3>
+
+        <div class="ai-grid ai-grid-three">
+            <article class="ai-panel">
+                <h3>Evaluate</h3>
+                <p>Define quality, reliability and efficiency metrics and benchmark workflow performance.</p>
+            </article>
+
+            <article class="ai-panel">
+                <h3>Standardize</h3>
+                <p>Develop reusable task specifications, review checklists and documentation templates.</p>
+            </article>
+
+            <article class="ai-panel">
+                <h3>Operationalize</h3>
+                <p>Explore controlled integrations, stronger validation and monitoring for specific use cases.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="ai-contact" aria-labelledby="ai-contact-title">
+        <div>
+            <h2 id="ai-contact-title">Build AI workflows around your business needs.</h2>
+            <p>Open to career opportunities and consulting projects in analytics, data science, automation and human-supervised AI solutions.</p>
+        </div>
+        <a class="ai-cta" href="../index.html#contact">Let's discuss your needs →</a>
+    </section>
+
+    <div class="project-footer">
+        <a class="back-link" href="../index.html#projects">← Back to all projects</a>
+    </div>
+</main>
+
+<footer class="site-footer">
 <div class="footer-inner">
 <div class="availability"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="7"></rect><path d="M8 7V4h8v3M3 12l9 3 9-3"></path></svg><span>Let’s connect and explore opportunities to work together.</span>
 </div>
@@ -21,4 +749,6 @@
 <a aria-label="github.com/Shaomeng-Sun" href="https://github.com/Shaomeng-Sun" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.02c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .96-.31 3.15 1.18a10.94 10.94 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.77.11 3.06.74.81 1.18 1.84 1.18 3.1 0 4.42-2.68 5.4-5.24 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.79.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" fill="currentColor"></path></svg><span>github.com/Shaomeng-Sun</span></a>
 </div>
 </div>
-</footer></body></html>
+</footer>
+</body>
+</html>
