@@ -18,7 +18,7 @@ The portfolio brings together my professional experience, education, independent
 | --- | --- |
 | E-commerce Growth & Conversion Analysis | GA4 funnel analysis, data quality and business growth opportunities |
 | Telco Customer Churn Analysis | Analytics engineering, customer retention and explainable machine learning |
-| Human–Agentic AI Development | Human-supervised research workflows, analytical validation and automation (project overview) |
+| Human–Agentic AI Workflow Development | Human-supervised AI orchestration, analytical execution, validation, governance and automation (conceptual workflow development) |
 
 Each project presents its business question, analytical approach, evidence, decision implications and limitations where applicable.
 
