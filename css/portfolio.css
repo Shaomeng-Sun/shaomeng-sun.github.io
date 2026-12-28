@@ -133,11 +133,6 @@ h1,h2,h3,h4,h5{color:var(--pf-ink);line-height:1.25}
 .contact-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:13px;align-items:start}
 .contact-details,.contact-message{padding:20px}
 .contact-layout h2{margin-bottom:7px}
-.contact-details dl{margin:16px 0}
-.contact-details dt{font-weight:700;color:var(--pf-ink);font-size:12px;margin:12px 0 2px}
-.contact-details dd{margin:0;overflow-wrap:anywhere;font-size:12px}
-.contact-details dd a{color:var(--pf-teal)}
-.contact-availability{background:var(--pf-mint);padding:11px;border-radius:7px;color:var(--pf-dark)!important}
 .contact-message form{margin-top:17px;display:grid;gap:12px}
 .contact-fields-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .contact-field{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -652,4 +647,185 @@ h1,h2,h3,h4,h5{color:var(--pf-ink);line-height:1.25}
             min-width:0;
         }
     }
+}
+/* =========================================================
+   Contact Details — Icon-based Layout
+========================================================= */
+
+/* Contact information list */
+
+.contact-details .contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    margin: 22px 0;
+    padding: 0;
+}
+
+
+/* Individual contact information row */
+
+.contact-details .contact-info-row {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 38px;
+
+    padding-left: 51px;
+}
+
+
+/* Contact icons */
+
+.contact-details .contact-row-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 0;
+
+    transform: translateY(-50%);
+
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: var(--pf-mint);
+    color: var(--pf-teal);
+
+    border-radius: 8px;
+}
+
+
+/* SVG icon size */
+
+.contact-details .contact-row-icon .icon {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+}
+
+
+/* Contact information labels */
+
+.contact-details .contact-info-row dt {
+    margin: 0 0 3px;
+
+    color: var(--pf-ink);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+
+/* Contact information values */
+
+.contact-details .contact-info-row dd {
+    margin: 0;
+
+    color: var(--pf-text);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Clickable contact links */
+
+.contact-details .contact-info-row dd a {
+    color: var(--pf-teal);
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.contact-details .contact-info-row dd a:hover {
+    color: var(--pf-dark);
+
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   Contact Availability
+========================================================= */
+
+.contact-details .contact-availability {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    margin-top: 22px;
+    padding: 16px 0 0;
+
+    background: transparent;
+
+    border-top: 1px solid var(--pf-border);
+    border-radius: 0;
+
+    color: var(--pf-text);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* Green availability indicator */
+
+.contact-availability-dot {
+    flex-shrink: 0;
+
+    width: 9px;
+    height: 9px;
+
+    margin-top: 6px;
+
+    background: #0f9b85;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   Responsive Contact Information
+========================================================= */
+
+@media (max-width: 540px) {
+
+    .contact-details .contact-info-list {
+        gap: 16px;
+    }
+
+    .contact-details .contact-info-row {
+        min-height: 36px;
+        padding-left: 46px;
+    }
+
+    .contact-details .contact-row-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .contact-details .contact-row-icon .icon {
+        width: 19px;
+        height: 19px;
+    }
+
+    .contact-details .contact-info-row dt,
+    .contact-details .contact-info-row dd {
+        font-size: 14px;
+    }
+
 }
