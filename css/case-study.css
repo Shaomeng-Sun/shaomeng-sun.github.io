@@ -1,0 +1,57 @@
+/* Deep teal case studies — shared theme for every standalone project page. */
+body.case-study {background:#f8fafc;color:#334155;font:15px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh}
+.case-study .site-header {background:#06484c;color:#fff}
+.case-study .site-header a,.case-study .site-footer a {text-decoration:none;color:inherit}
+.case-study .project-page {width:100%;max-width:1180px;margin:0 auto;padding:32px 36px 46px;flex:1;min-width:0}
+.case-study .project-page h1,.case-study .project-page h2,.case-study .project-page h3 {color:#0f172a;letter-spacing:-.025em}
+.case-study .project-header {padding:26px 30px 28px;background:linear-gradient(125deg,#fff 30%,#e6f5f2 100%);border:1px solid #dfe8eb;border-radius:16px;margin:0 0 30px}
+.case-study .project-header h1 {font-size:clamp(29px,3.8vw,46px);line-height:1.14;margin:0 0 16px;font-weight:780;max-width:1000px}
+.case-study .project-category,.case-study .tc-eyebrow,.case-study .ec-eyebrow {color:#0f766e;opacity:1;font-size:12px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;margin:0 0 10px}
+.case-study .project-summary {max-width:100%;font-size:17px;line-height:1.7;color:#334155;margin:0 0 20px}
+.case-study .back-link {color:#0f766e;font-weight:650;margin-bottom:18px;text-decoration:none}
+.case-study .back-link:hover {text-decoration:underline}
+.case-study .project-tags {gap:7px;display:flex;flex-wrap:wrap}
+.case-study .project-tags span {background:#e6f5f2;color:#0f766e;font-size:12px;font-weight:650;border:1px solid #cce5e0;padding:5px 11px}
+.case-study .project-section {margin:0 0 36px;scroll-margin-top:20px}
+.case-study .project-section h2 {font-size:clamp(23px,2.4vw,30px);line-height:1.26;margin:0 0 14px}
+.case-study .project-section p {line-height:1.7;color:#334155}
+.case-study .project-section p:not([class]) {margin:0 0 12px}
+.case-study .project-section p:not([class]):last-child {margin-bottom:0}
+.case-study .project-section a:not(.ec-link) {color:#0f766e;text-decoration:underline;text-underline-offset:3px}
+.case-study .project-section a:has(img) {display:block}
+.case-study .project-section img {display:block;max-width:100%;height:auto;object-fit:contain}
+.case-study .project-section ul,.case-study .project-section ol {padding-left:22px;margin-top:12px;margin-bottom:12px}
+.case-study .project-section li {margin-bottom:9px;color:#334155}
+.case-study .result-card,.case-study .metric-card,.case-study .experiment-card,.case-study .methodology>div,.case-study .tc-kpi-card,.case-study .tc-priority-card,.case-study .tc-method-card,.case-study .ec-kpi,.case-study .ec-insight,.case-study .ec-priority,.case-study .ec-step,.case-study .ec-detail {background:#fff;border:1px solid #dfe8eb;border-radius:12px;box-shadow:0 2px 6px #0f172a09;min-width:0}
+.case-study .tc-executive-takeaway,.case-study .ec-overview,.case-study .highlight-box {background:#fff;border:1px solid #dfe8eb;border-left:4px solid #0f766e;border-radius:12px;box-shadow:0 2px 6px #0f172a08}
+.case-study .tc-executive-takeaway {margin-top:0}
+.case-study .tc-kpi-value,.case-study .tc-finding-number,.case-study .tc-financial-value,.case-study .tc-model-stat strong,.case-study .ec-kpi strong,.case-study .ec-stat,.case-study .ec-step-number,.case-study .result-label {color:#0f766e}
+.case-study .tc-financial-panel,.case-study .tc-model-stat {background:#e6f5f2;border-color:#cce5e0}
+.case-study .step-number,.case-study .tc-method-card .step-number,.case-study .tc-priority-number,.case-study .ec-priority-number {display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border-radius:50%;background:#0f766e;color:white;font-size:13px;font-weight:750;line-height:1;text-align:center}
+.case-study .tc-method-card .step-number {margin:0 0 10px}
+.case-study .tc-method-grid .tc-method-card {border-top:3px solid #71bdb3}
+.case-study .tc-note,.case-study .tc-caveat,.case-study .tc-caption,.case-study .ec-note {color:#52666b;opacity:1}
+.case-study .ec-link {color:#0f766e;border-color:#9fcfc7}
+.case-study .ec-link:hover {background:#e6f5f2}
+.case-study .ec-link-primary {color:#fff;background:#0f766e;border-color:#0f766e}
+.case-study .ec-link-primary:hover {background:#115e59;color:#fff}
+.case-study .project-footer {border-top:1px solid #dfe8eb;padding-top:18px}
+.case-study .project-footer .back-link {margin:0}
+.case-study .case-brief {margin:20px 0 0;padding-top:16px;border-top:1px solid #cfe4df;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.case-study .case-brief strong {display:block;color:#0f766e;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.case-study .case-brief p {font-size:14px;line-height:1.55;color:#334155;margin:0}
+.case-study .case-nav {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 32px;padding:0 0 17px;border-bottom:1px solid #dfe8eb}
+.case-study .case-nav a {display:inline-block;color:#0f766e;font-weight:650;font-size:13px;border:1px solid #cce5e0;background:white;padding:6px 12px;border-radius:999px;text-decoration:none}
+.case-study .case-nav a:hover {background:#e6f5f2}
+.case-study .case-status {display:inline-block;margin-bottom:12px;color:#52666b;background:#e6f5f2;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:650}
+.case-study .case-action {border-left:3px solid #0f766e;padding:12px 16px;margin:16px 0 0;background:#e6f5f2;border-radius:0 8px 8px 0;font-size:14px}
+.case-study .case-table-wrap {overflow-x:auto;max-width:100%}
+.case-study .case-table-wrap table {min-width:260px}
+.case-study .site-footer {margin:auto auto 0}
+@media(max-width:700px){.case-study .project-page{padding:20px 18px 34px}.case-study .project-header{padding:20px}.case-study .case-brief{grid-template-columns:1fr;gap:12px}.case-study .project-section{margin-bottom:30px}.case-study .project-summary{font-size:15px}.case-study .results-grid,.case-study .experiment-grid,.case-study .metrics-grid,.case-study .methodology{grid-template-columns:1fr}}
+
+.case-study .case-action strong{display:block;color:#115e59;font-size:14px;margin-bottom:4px}
+.case-study .case-action p{margin:0;font-size:14px}
+.case-study .project-header .ec-links{display:flex;flex-wrap:wrap;gap:11px;margin-top:16px}
+.case-study .project-header .ec-link{display:inline-flex;align-items:center;font-size:14px;font-weight:650;padding:9px 13px;border:1px solid #9fcfc7;border-radius:8px;text-decoration:none}
+.case-study .project-header .ec-link-primary{border-color:#0f766e}

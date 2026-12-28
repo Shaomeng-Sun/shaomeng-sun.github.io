@@ -1,0 +1,655 @@
+/* V9 — approved five-tab portfolio design.
+   This stylesheet is only used by index.html. Case study pages retain V8 CSS. */
+:root{--pf-teal:#0f766e;--pf-dark:#06484c;--pf-mint:#e7f5f2;--pf-ink:#10212c;--pf-text:#334155;--pf-muted:#64748b;--pf-border:#dce7e7;--pf-paper:#fff;--pf-bg:#f5f8f8;--pf-shadow:0 2px 6px #163a4510}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--pf-bg);color:var(--pf-text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:13px;line-height:1.55;text-align:left}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #0d9488;outline-offset:3px}
+h1,h2,h3,h4,h5,p{margin:0}
+h1,h2,h3,h4,h5{color:var(--pf-ink);line-height:1.25}
+.icon{width:18px;height:18px;flex:none;vertical-align:middle}
+.skip-link{position:absolute;left:8px;top:-100px;background:#fff;padding:10px;z-index:10}
+.skip-link:focus{top:8px}
+/* Shared navigation and shell */
+.site-header{background:var(--pf-dark);color:#fff}
+.nav-inner{max-width:1440px;margin:auto;padding:14px 26px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:17px;font-weight:750;display:flex;gap:8px;align-items:center;white-space:nowrap;letter-spacing:-.03em}
+.brand .icon{color:#61e5d3;width:24px;height:24px}
+.site-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.site-nav a{font-size:12px;font-weight:650;padding:7px 0;white-space:nowrap;border-bottom:2px solid transparent;color:#e3f2f2}
+.site-nav a[aria-current],.site-nav a:hover{color:#fff;border-bottom-color:#68e0cf}
+.site-main{width:100%;max-width:1440px;margin:0 auto;padding:0 26px 26px;flex:1}
+.view{min-width:0}
+/* Hero and page introductions */
+.hero,.page-heading{margin:0 -26px 24px;padding:28px 26px;background:linear-gradient(112deg,#eef8f7,#f8fbfb);border-bottom:1px solid var(--pf-border)}
+.hero{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);align-items:center;gap:28px}
+.hero-profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:17px 12px;background:#e4f0ef;border:1px solid #dbeae7;border-radius:12px}
+.portrait{display:block;width:112px;height:112px;object-fit:cover;border-radius:50%;border:3px solid #fff}
+.profile-copy h2{font-size:19px;font-weight:750;letter-spacing:-.035em;margin-bottom:3px}
+.profile-copy>p{font-size:11px;color:var(--pf-text)}
+.location,.hero-meta,.languages{display:flex;align-items:center;gap:7px}
+.location{justify-content:center;margin-top:8px}
+.location .icon,.hero-meta .icon,.languages .icon{width:15px;height:15px}
+.social-links{display:flex;justify-content:center;gap:8px;margin-top:9px}
+.social-links a{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:#f7fbfa;color:var(--pf-dark)}
+.social-links a:hover{background:#c9e8e2}
+.eyebrow{font-size:11px;letter-spacing:.065em;text-transform:uppercase;font-weight:750;color:var(--pf-teal);margin-bottom:8px}
+.hero h1,.page-heading h1{font-size:clamp(25px,3.8vw,40px);font-weight:780;letter-spacing:-.045em;line-height:1.15}
+.hero .intro,.page-heading>p:not(.eyebrow){font-size:14px;color:var(--pf-text);line-height:1.65;margin:10px 0 15px;max-width:75ch}
+.hero-meta,.languages{font-size:12px;color:var(--pf-text);margin-top:5px}
+.hero-meta .icon,.languages .icon{color:var(--pf-teal)}
+.hero-actions,.home-cta-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--pf-teal);border-radius:8px;font-size:12px;font-weight:700;min-height:39px;padding:9px 14px;cursor:pointer;text-align:center}
+.btn.primary{background:var(--pf-teal);color:#fff}
+.btn.secondary{background:#fff;color:var(--pf-teal)}
+.btn:hover{filter:brightness(.94)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn .icon{width:16px;height:16px}
+.page-heading{padding-top:33px;padding-bottom:26px}
+.page-heading>p:not(.eyebrow){margin-bottom:0}
+.page-jumps{display:flex;gap:16px;flex-wrap:wrap;margin-top:15px}
+/* Shared sections, cards and icons */
+.home-section,.experience-group,.service-group{margin-bottom:24px}
+.section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:13px}
+.section-heading h2{font-size:20px;letter-spacing:-.035em;font-weight:750}
+.section-heading h2::after{content:"";display:block;width:32px;height:3px;margin-top:7px;background:var(--pf-teal);border-radius:3px}
+.text-link{display:inline-flex;align-items:center;gap:5px;font-weight:650;font-size:12px;color:var(--pf-teal)}
+.text-link:hover,.tile-cta:hover{text-decoration:underline}
+.text-link .icon{width:15px;height:15px}
+.mini-card,.detail-card{background:var(--pf-paper);border:1px solid var(--pf-border);border-radius:12px;box-shadow:var(--pf-shadow);min-width:0}
+.mini-card h3{font-size:15px;font-weight:750;letter-spacing:-.015em;margin-bottom:5px}
+.mini-card p{font-size:12px;line-height:1.55}
+.icon-tile{background:var(--pf-mint);color:var(--pf-teal);border-radius:9px;display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px}
+.icon-tile .icon{width:23px;height:23px}
+.highlights-grid,.project-grid,.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.highlight-tile{display:flex;align-items:center;gap:11px;padding:15px}
+.highlight-copy{min-width:0}
+.highlight-copy strong{font-size:24px;line-height:1.2;color:var(--pf-teal);letter-spacing:-.03em}
+.highlight-copy p{font-weight:650}
+.highlight-copy p.highlight-context{font-size:11px;font-weight:400;color:var(--pf-muted);margin-top:3px}
+/* Project cards: fixed column count, original image ratio, CTA below image */
+.tile-link,.tile-copy{display:flex;flex-direction:column;height:100%;min-width:0}
+.tile-link{padding:15px;border-radius:12px}
+.project-tile:hover{border-color:#86c8bc;box-shadow:0 5px 14px #0f766e18}
+.tile-copy{gap:7px}
+.mini-card .portfolio-project-category{font-size:10.5px;text-transform:uppercase;letter-spacing:.055em;font-weight:750;color:var(--pf-teal)}
+.tile-copy h3{font-size:16px;margin:0}
+.mini-card .portfolio-project-question{font-weight:650;color:var(--pf-ink)}
+.project-status{font-size:11px;color:var(--pf-teal);font-weight:650;align-self:flex-start;border-radius:5px;padding:2px 6px;background:var(--pf-mint)}
+.tile-bottom{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tags span{display:inline-block;font-size:11px;font-weight:600;background:var(--pf-mint);color:#17665f;border-radius:5px;padding:3px 7px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.project-preview{position:relative;display:grid;place-items:center;border:1px solid var(--pf-border);border-radius:8px;background:#f2f7f6;overflow:hidden;aspect-ratio:16/10;width:100%}
+.project-preview .project-art{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;display:block;min-width:0}
+.tile-cta{font-weight:700;color:var(--pf-teal);font-size:12px;padding-top:8px;border-top:1px solid var(--pf-border)}
+.all-projects{margin-bottom:8px}
+/* Core capabilities */
+.capability-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.capability-tile{padding:15px;display:flex;flex-direction:column;gap:10px}
+.card-heading{display:flex;flex-direction:column;gap:8px}
+.capability-list,.deliverables{margin:0;padding:0;list-style:none}
+.capability-list li,.deliverables li{position:relative;padding-left:17px;font-size:12px;line-height:1.5;margin:5px 0}
+.capability-list li::before,.deliverables li::before{content:"✓";position:absolute;left:0;color:var(--pf-teal);font-weight:800}
+.capability-tile .tags{margin-top:auto}
+/* Workflow */
+.workflow-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:21px}
+.workflow-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:13px}
+.workflow-tile:not(:last-child)::after{content:"→";position:absolute;left:100%;top:50%;transform:translateY(-50%);width:21px;text-align:center;color:var(--pf-teal);font-size:17px;font-weight:650}
+/* Services and calls to action */
+.service-tile{padding:16px;display:flex;flex-direction:column;gap:10px}
+.service-tile>div:last-child{flex:1}
+.service-tile .deliverables{border-top:1px solid var(--pf-border);margin-top:12px;padding-top:7px}
+.service-full{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-full .service-tile{padding:19px}
+.service-full .service-tile h3{font-size:17px}
+.service-full .service-tile p,.service-full .deliverables li{font-size:13px}
+.home-cta,.service-callout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;background:#e7f4f1;border:1px solid #d0e7e3;border-radius:12px;margin:8px 0 0}
+.home-cta h2,.service-callout h2{font-size:19px;margin-bottom:5px}
+.home-cta-actions{margin-top:0}
+.service-callout{display:block}
+.service-callout .btn{margin-top:14px}
+/* Experience and Education — same hierarchy, one card per row */
+.detail-list{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.detail-card{padding:20px 22px}
+.detail-card h3{font-size:20px;color:var(--pf-teal);letter-spacing:-.025em;margin-bottom:4px}
+.detail-card h4{font-size:14px;margin-bottom:5px;color:var(--pf-ink)}
+.detail-card .meta{font-size:12px;color:var(--pf-muted);margin-bottom:15px}
+.detail-card p,.detail-card li{font-size:13px;line-height:1.65}
+.detail-card .skill-tags{margin:15px 0}
+.detail-card h5{font-size:14px;border-top:1px solid var(--pf-border);padding-top:13px;margin:0 0 6px}
+.detail-card ul{margin:0;padding-left:20px}
+.detail-card li{margin:6px 0}
+.detail-card li::marker{color:var(--pf-teal)}
+.detail-card strong{color:var(--pf-ink)}
+/* Contact */
+.contact-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:0 0 24px}
+.contact-route{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px}
+.contact-route.is-selected{border-color:var(--pf-teal)}
+.contact-route h2,.contact-layout h2{font-size:18px;letter-spacing:-.025em}
+.contact-route p{font-size:13px;flex:1}
+.contact-route .text-link{padding-top:3px}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:13px;align-items:start}
+.contact-details,.contact-message{padding:20px}
+.contact-layout h2{margin-bottom:7px}
+.contact-details dl{margin:16px 0}
+.contact-details dt{font-weight:700;color:var(--pf-ink);font-size:12px;margin:12px 0 2px}
+.contact-details dd{margin:0;overflow-wrap:anywhere;font-size:12px}
+.contact-details dd a{color:var(--pf-teal)}
+.contact-availability{background:var(--pf-mint);padding:11px;border-radius:7px;color:var(--pf-dark)!important}
+.contact-message form{margin-top:17px;display:grid;gap:12px}
+.contact-fields-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.contact-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.contact-field label{font-size:12px;font-weight:650;color:var(--pf-ink)}
+.contact-field input,.contact-field select,.contact-field textarea{width:100%;min-width:0;border:1px solid #c9d9dc;border-radius:7px;padding:10px;background:#fff;color:var(--pf-ink);font-size:13px;line-height:1.5}
+.contact-field textarea{resize:vertical;min-height:100px}
+#inquiry-type:invalid{color:var(--pf-muted)}
+#inquiry-type option{color:var(--pf-ink)}
+.contact-message .contact-privacy{font-size:11px;color:var(--pf-muted)}
+.contact-privacy a{color:var(--pf-teal);text-decoration:underline}
+.contact-message .btn{justify-self:start}
+#contact-status:empty{display:none}
+#contact-status{color:var(--pf-teal);font-weight:650}
+#contact-status[data-state="error"]{color:#b91c1c}
+/* Shared footer */
+.site-footer{background:var(--pf-dark);color:#fff}
+.footer-inner{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 26px}
+.availability{display:flex;gap:10px;align-items:center}
+.availability-dot{display:block;flex:none;width:10px;height:10px;border-radius:50%;background:#76e4aa;box-shadow:0 0 0 4px #76e4aa24}
+.availability-copy{display:flex;flex-direction:column}
+.availability-copy strong{font-size:13px;line-height:1.3}
+.availability-copy small{color:#c1dfdf;font-size:11px}
+.footer-contacts{display:flex;flex-wrap:wrap;gap:10px 15px}
+.footer-contacts a{display:flex;align-items:center;gap:6px;font-size:11px;overflow-wrap:anywhere}
+.footer-contacts .icon{width:15px;height:15px}
+/* Responsive layout — same breakpoints as the approved preview */
+@media(max-width:850px){
+.nav-inner{padding:12px 20px}
+.site-main{padding:0 20px 20px}
+.hero,.page-heading{margin-left:-20px;margin-right:-20px;padding:22px 20px}
+.hero{grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:20px}
+.site-nav{gap:12px}
+.highlight-tile{flex-direction:column;align-items:flex-start;gap:7px}
+.capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.workflow-grid{gap:16px}
+.workflow-tile:not(:last-child)::after{width:16px;font-size:15px}
+.workflow-tile{padding:10px}
+}
+@media(max-width:680px){
+.nav-inner{flex-wrap:wrap;gap:6px;padding:11px 16px}
+.site-nav{width:100%;justify-content:space-between;gap:8px}
+.site-main{padding:0 16px 20px}
+.hero,.page-heading{margin-left:-16px;margin-right:-16px;padding:20px 16px}
+.hero{grid-template-columns:1fr;gap:18px}
+.hero-profile{flex-direction:row;text-align:left;justify-content:center;gap:15px}
+.profile-copy .location,.social-links{justify-content:flex-start}
+.portrait{width:82px;height:82px}
+.highlights-grid,.project-grid,.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.workflow-tile::after{display:none}
+.contact-layout{grid-template-columns:1fr}
+.footer-inner{padding:16px}
+}
+@media(max-width:460px){
+.site-nav a{font-size:11px}
+.project-grid,.service-grid,.highlights-grid,.contact-routes,.capability-grid,.contact-fields-two{grid-template-columns:1fr}
+.highlight-tile{flex-direction:row;align-items:center}
+.workflow-grid{grid-template-columns:1fr;gap:17px}
+.workflow-tile{flex-direction:row;align-items:flex-start}
+.workflow-tile:not(:last-child)::after{display:block;content:"↓";left:50%;top:100%;width:18px;transform:translateX(-50%)}
+.footer-contacts{flex-direction:column}
+.section-heading h2{font-size:18px}
+.text-link{font-size:11px}
+.detail-card,.contact-details,.contact-message{padding:16px}
+}
+
+/* =========================================================
+   V10 — Approved decorative hero and full-width descriptions
+   ========================================================= */
+
+/* The headline and introduction use the entire text column.
+   The illustration is restricted to its own lower grid cell. */
+.hero-copy {
+    min-width: 0;
+}
+
+.hero h1,
+.page-heading h1 {
+    font-size: clamp(27px, 3.8vw, 40px);
+    line-height: 1.24;
+    overflow-wrap: break-word;
+}
+
+.hero h1 .headline-accent,
+.page-heading .headline-accent {
+    text-decoration: underline;
+    text-decoration-color: #8ad9ce;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 5px;
+    text-decoration-skip-ink: auto;
+}
+
+.hero .intro,
+.page-heading > p:not(.eyebrow) {
+    width: 100%;
+    max-width: none;
+    line-height: 1.65;
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.hero-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(118px, 17vw, 190px);
+    gap: 18px;
+    align-items: end;
+}
+
+.hero-details {
+    min-width: 0;
+}
+
+.hero-decoration {
+    display: block;
+    width: 100%;
+    height: auto;
+    align-self: end;
+    color: #8bd8ce;
+    pointer-events: none;
+}
+
+.page-heading {
+    padding-top: 32px;
+    padding-bottom: 29px;
+}
+
+.page-heading h1 {
+    max-width: none;
+}
+
+.page-heading > p:not(.eyebrow) {
+    margin-bottom: 0;
+}
+
+.site-nav a,
+.btn {
+    min-height: 39px;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+    max-width: 100%;
+}
+
+.mini-card,
+.detail-card,
+.hero,
+.hero-profile,
+.profile-copy,
+.page-heading,
+.footer-contacts {
+    min-width: 0;
+}
+
+/* Tablet and phone: release the decorative column so the
+   text occupies all available space. */
+@media (max-width: 850px) {
+    .hero-lower {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 680px) {
+    .hero .intro,
+    .page-heading > p:not(.eyebrow) {
+        font-size: 15px;
+    }
+
+    .hero h1,
+    .page-heading h1 {
+        font-size: clamp(27px, 5.6vw, 34px);
+        line-height: 1.25;
+    }
+
+    .hero-profile {
+        padding: 14px;
+        min-width: 0;
+    }
+
+    .profile-copy {
+        min-width: 0;
+    }
+
+    .hero-copy .hero-meta,
+    .hero-copy .languages {
+        font-size: 13px;
+        align-items: flex-start;
+    }
+
+    .hero-actions .btn {
+        min-height: 44px;
+    }
+
+    .site-nav a {
+        min-height: 40px;
+        padding: 9px 0;
+    }
+
+    .page-heading {
+        padding-top: 23px;
+        padding-bottom: 23px;
+    }
+
+    .contact-field input,
+    .contact-field select,
+    .contact-field textarea {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 460px) {
+    body {
+        font-size: 14px;
+    }
+
+    .site-nav {
+        column-gap: 9px;
+        row-gap: 2px;
+        justify-content: space-between;
+    }
+
+    .site-nav a {
+        font-size: 12px;
+    }
+
+    .hero-actions,
+    .home-cta-actions {
+        gap: 8px;
+        width: 100%;
+    }
+
+    .hero-actions .btn,
+    .home-cta-actions .btn {
+        flex: 1 1 145px;
+    }
+
+    .mini-card p,
+    .capability-list li,
+    .deliverables li,
+    .detail-card p,
+    .detail-card li {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .mini-card .portfolio-project-category,
+    .highlight-copy p.highlight-context {
+        font-size: 11px;
+    }
+
+    .contact-route .btn,
+    .contact-message .btn {
+        min-height: 44px;
+    }
+
+    .contact-details dd {
+        font-size: 13px;
+    }
+
+    .tags span {
+        font-size: 12px;
+    }
+
+    .footer-contacts {
+        gap: 12px;
+    }
+
+    .footer-contacts a {
+        font-size: 12px;
+    }
+
+    .workflow-tile {
+        gap: 12px;
+    }
+
+    .hero-lower {
+        gap: 0;
+    }
+}
+
+
+/* V12 — shared project cards, used by Home and Projects. */
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.project-grid .project-tile{background:white;border:1px solid var(--pf-border);border-radius:12px;box-shadow:var(--pf-shadow);min-width:0;transition:border-color .15s,box-shadow .15s}
+.project-grid .project-tile:hover{border-color:#86c8bc;box-shadow:0 5px 14px #0f766e18}
+.project-grid .tile-link,.project-grid .tile-copy{display:flex;flex-direction:column;height:100%;min-width:0}
+.project-grid .tile-link{padding:16px;border-radius:12px}
+.project-grid .tile-copy{gap:8px}
+.project-grid .portfolio-project-category{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:750;color:var(--pf-teal);line-height:1.4}
+.project-grid .tile-copy h3{font-size:17px;font-weight:750;letter-spacing:-.02em;color:var(--pf-ink)}
+.project-grid .portfolio-project-question{font-weight:650;color:var(--pf-ink);font-size:13px;line-height:1.5}
+.project-grid .case-description{font-size:13px;line-height:1.6;color:var(--pf-text)}
+.project-grid .project-status{font-size:11px;color:var(--pf-teal);font-weight:650;align-self:flex-start;border-radius:5px;padding:3px 7px;background:var(--pf-mint)}
+.project-grid .tile-bottom{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:5px}
+.project-grid .tags{display:flex;align-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:5px;min-height:44px}
+.project-grid .tags span{font-size:11px;font-weight:600;background:#e7f5f2;color:#17665f;border-radius:5px;padding:3px 7px;line-height:1.35;max-width:100%;overflow-wrap:anywhere}
+.project-grid .project-preview{position:relative;display:grid;place-items:center;border:1px solid var(--pf-border);border-radius:8px;background:#f2f7f6;overflow:hidden;aspect-ratio:16/10;width:100%}
+.project-grid .project-preview .project-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.project-grid .tile-cta{font-weight:700;color:var(--pf-teal);font-size:13px;padding-top:9px;border-top:1px solid var(--pf-border);margin-top:auto}
+.project-grid .tile-link:hover .tile-cta{text-decoration:underline}
+@media(max-width:800px){
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+.project-grid{grid-template-columns:1fr}
+.project-grid .tile-link{padding:16px}
+.project-grid .case-description,.project-grid .portfolio-project-question{font-size:14px}
+.project-grid .tile-cta{font-size:14px;min-height:36px}
+}
+
+/* Compact value highlight; scope evidence is displayed separately. */
+.project-grid .scope-panel {
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    padding:0;
+    min-height:0;
+}
+.project-grid .value-box {
+    background:#e9f5f2;
+    border:0;
+    border-radius:7px;
+    padding:9px 11px;
+    margin:0;
+    min-height:0;
+}
+.project-grid .value-label,
+.project-grid .scope-label {
+    text-transform:none;
+    letter-spacing:0;
+    color:#17665f;
+    font-weight:700;
+    font-size:12px;
+    margin:0 0 3px;
+    line-height:1.35;
+}
+.project-grid .value-copy {
+    color:#164e49;
+    font-size:13px;
+    font-weight:550;
+    line-height:1.5;
+    overflow-wrap:break-word;
+}
+.project-grid .scope-box {
+    min-height:0;
+    padding:0 2px 3px;
+}
+.project-grid .scope-label {
+    color:#475569;
+    margin-bottom:5px;
+}
+.project-grid .scope-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+}
+.project-grid .scope-metric {
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    min-width:0;
+}
+.project-grid .scope-value {
+    color:#0f766e;
+    font-size:17px;
+    line-height:1.2;
+    font-weight:750;
+    font-variant-numeric:tabular-nums;
+}
+.project-grid .scope-unit {
+    font-size:12px;
+    line-height:1.4;
+    color:#475569;
+}
+.project-grid .scope-summary {
+    color:#334155;
+    font-size:13px;
+    font-weight:500;
+    line-height:1.45;
+}
+
+/* Featured services reuse the full service typography and card design.
+   Only the number of columns differs between sections. */
+.featured-services-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+}
+@media(max-width:800px){
+    .featured-services-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:540px){
+    .featured-services-grid,.service-full {grid-template-columns:1fr;}
+    .project-grid .tags {min-height:0;}
+    .project-grid .value-copy,.project-grid .scope-summary {font-size:14px;}
+    .project-grid .scope-value {font-size:18px;}
+    .project-grid .scope-unit {font-size:13px;}
+}
+
+/* =========================================================
+   V13 — aligned project and service cards
+   Shared row tracks keep corresponding sections aligned,
+   regardless of how much text individual cards contain.
+   ========================================================= */
+
+/* Natural-height layout on phones and in older browsers. */
+.project-grid .tile-link.tile-copy {
+    gap:10px;
+}
+.project-grid .project-status-placeholder {
+    display:none;
+}
+.project-grid .tags {
+    min-height:0;
+}
+.service-grid .service-tile > .icon-tile {
+    flex:0 0 39px;
+    align-self:start;
+}
+.service-grid .service-tile > h3 {
+    margin:0;
+}
+.service-grid .service-tile > p {
+    margin:0;
+    color:var(--pf-text);
+}
+.service-grid .service-tile > .deliverables {
+    margin:0;
+    padding-top:10px;
+}
+.service-grid .service-tile > .deliverables li {
+    margin:0 0 10px;
+}
+.service-grid .service-tile > .deliverables li:last-child {
+    margin-bottom:0;
+}
+
+/* Subgrid is applied only where there is more than one column.
+   On smaller screens, the existing flex layout needs no blank tracks. */
+@supports (grid-template-rows: subgrid) {
+    @media (min-width:541px) {
+        /* Ten shared rows:
+           category, title, status, question, description,
+           recommendation, scope, tags, preview, project link. */
+        .project-grid .project-tile {
+            display:grid;
+            grid-template-columns:minmax(0,1fr);
+            grid-template-rows:subgrid;
+            grid-row:span 10;
+            row-gap:10px;
+        }
+        .project-grid .tile-link.tile-copy {
+            display:grid;
+            grid-template-columns:minmax(0,1fr);
+            grid-template-rows:subgrid;
+            grid-row:1 / -1;
+            height:auto;
+            row-gap:10px;
+            align-items:start;
+        }
+        .project-grid .tile-link > * {
+            min-width:0;
+        }
+        .project-grid .tile-link > h3 {
+            line-height:1.3;
+        }
+        .project-grid .project-status-placeholder {
+            display:block;
+            min-height:0;
+        }
+        .project-grid .project-status {
+            justify-self:start;
+            align-self:start;
+        }
+        .project-grid .value-box {
+            align-self:stretch;
+        }
+        .project-grid .project-preview {
+            align-self:start;
+        }
+        .project-grid .tile-cta {
+            margin-top:0;
+            align-self:stretch;
+        }
+
+        /* Three heading rows, followed by one shared row for each
+           deliverable. The count is calculated from the source cards. */
+        .service-grid .service-tile {
+            display:grid;
+            grid-template-columns:minmax(0,1fr);
+            grid-template-rows:subgrid;
+            grid-row:span var(--service-row-count, 6);
+            row-gap:10px;
+            align-items:start;
+        }
+        .service-grid .service-tile > .deliverables {
+            display:grid;
+            grid-template-columns:minmax(0,1fr);
+            grid-template-rows:subgrid;
+            grid-row:4 / -1;
+            row-gap:10px;
+            align-self:stretch;
+        }
+        .service-grid .service-tile > .deliverables li {
+            margin:0;
+            min-width:0;
+        }
+    }
+}
