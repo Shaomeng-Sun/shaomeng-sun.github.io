@@ -1,57 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title description">
-  <title id="title">Human–Agentic AI Workflow Architecture</title>
-  <desc id="description">Human oversight informs orchestration, then planning, execution and review. A human approval gate leads to documented output or revision returning through orchestration.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M1 1L9 5L1 9" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
-  </defs>
-  <rect width="1280" height="800" rx="20" fill="#e7f5f2"/>
-  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
-    <text x="640" y="58" font-size="37" font-weight="700" fill="#06484c" letter-spacing="-0.6">Human–Agentic AI Workflow</text>
-    <path d="M546 76H734" stroke="#72beb4" stroke-width="5" stroke-linecap="round"/>
-    <!-- Human supervisor and task orchestration -->
-    <rect x="365" y="97" width="550" height="78" rx="13" fill="#06484c"/>
-    <text x="640" y="128" font-size="30" font-weight="700" fill="#fff">Human Supervisor</text>
-    <text x="640" y="153" font-size="21" fill="#d3efec">Objectives · Constraints · Decisions</text>
-    <path d="M640 178V203" stroke="#0f766e" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-    <rect x="365" y="210" width="550" height="70" rx="12" fill="#147d76"/>
-    <text x="640" y="253" font-size="29" font-weight="700" fill="#fff">Workflow Orchestration</text>
-    <!-- Route task sequence through the three distinct responsibilities -->
-    <g fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
-      <path d="M640 280V302H249V326"/>
-      <path d="M426 382H467"/>
-      <path d="M810 382H850"/>
-      <path d="M1025 435V458H640V478"/>
+    <title id="title">Human–Agentic AI Workflow Architecture</title>
+    <desc id="description">Human oversight informs orchestration, then planning, execution and review. A human approval gate leads to documented output or revision returning through orchestration.</desc>
+    <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+            <path d="M1 1L9 5L1 9" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+    </defs>
+    <rect width="1280" height="800" rx="20" fill="#e7f5f2"/>
+    <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+        <text x="640" y="58" font-size="37" font-weight="700" fill="#06484c" letter-spacing="-0.6">Human–Agentic AI Workflow</text>
+        <path d="M546 76H734" stroke="#72beb4" stroke-width="5" stroke-linecap="round"/>
+        <!-- Human supervisor and task orchestration -->
+        <rect x="365" y="97" width="550" height="78" rx="13" fill="#06484c"/>
+        <text x="640" y="128" font-size="30" font-weight="700" fill="#fff">Human Supervisor</text>
+        <text x="640" y="153" font-size="21" fill="#d3efec">Objectives · Constraints · Decisions</text>
+        <path d="M640 178V203" stroke="#0f766e" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+        <rect x="365" y="210" width="550" height="70" rx="12" fill="#147d76"/>
+        <text x="640" y="253" font-size="29" font-weight="700" fill="#fff">Workflow Orchestration</text>
+        <!-- Route task sequence through the three distinct responsibilities -->
+        <g fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+            <path d="M640 280V302H249V326"/>
+            <path d="M426 382H467"/>
+            <path d="M810 382H850"/>
+            <path d="M1025 435V458H640V478"/>
+        </g>
+        <g fill="#fff" stroke="#a9d2ca" stroke-width="2">
+            <rect x="76" y="332" width="346" height="103" rx="12"/>
+            <rect x="470" y="332" width="340" height="103" rx="12"/>
+            <rect x="854" y="332" width="342" height="103" rx="12"/>
+        </g>
+        <g fill="#06484c" font-weight="700" font-size="29">
+            <text x="249" y="379">01 · Planning</text>
+            <text x="640" y="379">02 · Execution</text>
+            <text x="1025" y="379">03 · Review</text>
+        </g>
+        <g fill="#476561" font-size="23">
+            <text x="249" y="409">Tasks &amp; methods</text>
+            <text x="640" y="409">Analysis &amp; code</text>
+            <text x="1025" y="409">Evidence &amp; quality</text>
+        </g>
+        <rect x="365" y="484" width="550" height="72" rx="12" fill="#06484c"/>
+        <text x="640" y="528" font-size="29" font-weight="700" fill="#fff">Human Review &amp; Approval</text>
+        <g fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
+            <path d="M640 556V577H350V599"/>
+            <path d="M640 577H930V599"/>
+            <path d="M1168 641H1232V245H921"/>
+        </g>
+        <rect x="112" y="605" width="476" height="78" rx="12" fill="#cce9e2" stroke="#92c7ba" stroke-width="2"/>
+        <rect x="692" y="605" width="476" height="78" rx="12" fill="#fff" stroke="#a9d2ca" stroke-width="2"/>
+        <text x="350" y="636" font-size="29" font-weight="700" fill="#06484c">Approved</text>
+        <text x="350" y="664" font-size="23" fill="#476561">Advance or deliver output</text>
+        <text x="930" y="636" font-size="29" font-weight="700" fill="#06484c">Revision required</text>
+        <text x="930" y="664" font-size="23" fill="#476561">Return to relevant stage</text>
+        <path d="M350 683V700" stroke="#0f766e" stroke-width="3.5" marker-end="url(#arrow)"/>
+        <rect x="112" y="709" width="1056" height="61" rx="11" fill="#f7fcfa" stroke="#a9d2ca" stroke-width="2" stroke-dasharray="7 6"/>
+        <text x="640" y="747" font-size="26" font-weight="700" fill="#06484c">Documentation &amp; Traceability</text>
     </g>
-    <g fill="#fff" stroke="#a9d2ca" stroke-width="2">
-      <rect x="76" y="332" width="346" height="103" rx="12"/>
-      <rect x="470" y="332" width="340" height="103" rx="12"/>
-      <rect x="854" y="332" width="342" height="103" rx="12"/>
-    </g>
-    <g fill="#06484c" font-weight="700" font-size="29">
-      <text x="249" y="379">01 · Planning</text>
-      <text x="640" y="379">02 · Execution</text>
-      <text x="1025" y="379">03 · Review</text>
-    </g>
-    <g fill="#476561" font-size="23">
-      <text x="249" y="409">Tasks &amp; methods</text>
-      <text x="640" y="409">Analysis &amp; code</text>
-      <text x="1025" y="409">Evidence &amp; quality</text>
-    </g>
-    <rect x="365" y="484" width="550" height="72" rx="12" fill="#06484c"/>
-    <text x="640" y="528" font-size="29" font-weight="700" fill="#fff">Human Review &amp; Approval</text>
-    <g fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)">
-      <path d="M640 556V577H350V599"/>
-      <path d="M640 577H930V599"/>
-      <path d="M1168 641H1232V245H921"/>
-    </g>
-    <rect x="112" y="605" width="476" height="78" rx="12" fill="#cce9e2" stroke="#92c7ba" stroke-width="2"/>
-    <rect x="692" y="605" width="476" height="78" rx="12" fill="#fff" stroke="#a9d2ca" stroke-width="2"/>
-    <text x="350" y="636" font-size="29" font-weight="700" fill="#06484c">Approved</text>
-    <text x="350" y="664" font-size="23" fill="#476561">Advance or deliver output</text>
-    <text x="930" y="636" font-size="29" font-weight="700" fill="#06484c">Revision required</text>
-    <text x="930" y="664" font-size="23" fill="#476561">Return to relevant stage</text>
-    <path d="M350 683V700" stroke="#0f766e" stroke-width="3.5" marker-end="url(#arrow)"/>
-    <rect x="112" y="709" width="1056" height="61" rx="11" fill="#f7fcfa" stroke="#a9d2ca" stroke-width="2" stroke-dasharray="7 6"/>
-    <text x="640" y="747" font-size="26" font-weight="700" fill="#06484c">Documentation &amp; Traceability</text>
-  </g>
 </svg>

@@ -5,7 +5,6 @@
 const tabs = document.querySelectorAll(".tab");
 const panels = document.querySelectorAll(".panel");
 
-
 tabs.forEach(tab => {
     tab.addEventListener("click", () => {
         const targetPanel = tab.dataset.tab;
@@ -18,29 +17,20 @@ tabs.forEach(tab => {
     });
 });
 
-
 function switchTab(event) {
-
     const selectedTab = event.currentTarget;
 
     const targetPanel = selectedTab.dataset.tab;
 
-
     // Remove active state
 
     tabs.forEach(tab => {
-
         tab.classList.remove("active");
-
     });
-
 
     panels.forEach(panel => {
-
         panel.classList.remove("active");
-
     });
-
 
     // Add active state
 
@@ -49,21 +39,14 @@ function switchTab(event) {
     document
         .getElementById(targetPanel)
         .classList.add("active");
-
 }
 
-
-
 tabs.forEach(tab => {
-
     tab.addEventListener(
         "click",
         switchTab
     );
-
 });
-
-
 
 /* =========================
    Sidebar Collapse
@@ -87,7 +70,6 @@ if (sidebar && container && toggle) {
         );
     });
 }
-
 
 /* =========================
    Open External Links in New Tabs
